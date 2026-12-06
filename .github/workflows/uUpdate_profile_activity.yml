@@ -1,0 +1,110 @@
+name: Update profile activity
+
+"on":
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+
+jobs:
+  update:
+    if: github.repository == 'napo/napo' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Update the recent repositories section
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import re
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          api = os.environ["GITHUB_API_URL"].rstrip("/")
+          profile_repo = os.environ["GITHUB_REPOSITORY"]
+          username = profile_repo.split("/", 1)[0]
+          github_url = os.environ["GITHUB_SERVER_URL"].rstrip("/")
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "Content-Type": "application/json",
+          }
+
+          def github(path, body=None):
+              data = None if body is None else json.dumps(body).encode()
+              request = Request(api + path, data=data, headers=headers,
+                                method="GET" if body is None else "PUT")
+              with urlopen(request, timeout=15) as response:
+                  return json.load(response)
+
+          events = []
+          for page in range(1, 4):
+              batch = github(f"/users/{username}/events/public?per_page=100&page={page}")
+              events.extend(batch)
+              if len(batch) < 100:
+                  break
+
+          rows = []
+          seen = set()
+          for event in sorted(events, key=lambda event: event["created_at"], reverse=True):
+              event_type = event["type"]
+              opened_pr = (
+                  event_type == "PullRequestEvent"
+                  and event["payload"].get("action") in {"opened", "reopened"}
+              )
+              if event_type != "PushEvent" and not opened_pr:
+                  continue
+
+              repo_id = event["repo"]["id"]
+              name = event["repo"]["name"]
+              if repo_id in seen or name.casefold() == profile_repo.casefold():
+                  continue
+              seen.add(repo_id)
+              try:
+                  repo = github(f"/repos/{name}")
+              except HTTPError as error:
+                  if error.code in {404, 410}:
+                      continue
+                  raise
+
+              name = repo["full_name"]
+              if repo["id"] != repo_id or repo["private"] or repo["archived"]:
+                  continue
+              if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", name):
+                  raise ValueError(f"Unexpected repository name: {name!r}")
+              rows.append(f"- [{name}]({github_url}/{name})")
+              if len(rows) == 5:
+                  break
+
+          start = "<!-- recent-repos:start -->"
+          end = "<!-- recent-repos:end -->"
+          path = f"/repos/{profile_repo}/contents/README.md"
+          readme = github(path)
+          old = base64.b64decode(readme["content"]).decode("utf-8")
+          if old.count(start) != 1 or old.count(end) != 1 or old.index(start) >= old.index(end):
+              raise ValueError("README.md must contain exactly one ordered pair of recent-repos markers")
+
+          prefix, rest = old.split(start, 1)
+          _, suffix = rest.split(end, 1)
+          body = "\n".join(rows) if rows else "_No recent public pushes or pull requests._"
+          new = f"{prefix}{start}\n{body}\n{end}{suffix}"
+          if new != old:
+              github(path, {
+                  "message": "Update recent public repositories",
+                  "content": base64.b64encode(new.encode("utf-8")).decode("ascii"),
+                  "sha": readme["sha"],
+              })
+              print(f"Updated profile with {len(rows)} repositories.")
+          else:
+              print("The recent repositories section is already up to date.")
+          PY
