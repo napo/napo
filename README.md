@@ -1,24 +1,25 @@
-Hi!
+# Hi, I’m Maurizio Napolitano (napo)
 
-I'm Maurizio Napolitano aka napo: a curious guy who likes to play with data and share the knowledge
+I like finding out what we can do with data and sharing what I learn along the way. That curiosity takes me from OpenStreetMap to the volleyball court.
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=napo&theme=default&show_icons=true&hide_border=true&count_private=true)
-![GitHub Stats](https://github-readme-stats.vercel.app/api/top-langs/?username=napo&theme=default&show_icons=true&hide_border=true&layout=compact)
-![GitHub Streak](https://nirzak-streak-stats.vercel.app?user=napo&date_format=j%20M%5B%20Y%5D)
+I lead the [Digital Commons Lab](https://dcl.fbk.eu/) at [Fondazione Bruno Kessler](https://www.fbk.eu) in [Trento, Italy](https://www.openstreetmap.org/#map=13/46.06097/11.12810&layers=V). \\
+I work on open data, civic technology and how public administrations use and govern AI. 
+\\I contribute to [OpenStreetMap](https://www.openstreetmap.org/user/napo), where I’ve been mapping since 2007, and serve on the board of the [OpenStreetMap Foundation](https://osmfoundation.org/).
 
-contribution graph \
-![](github-contribution-grid-snake-dark.svg)
-<!--
-**napo/napo** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I teach geospatial data science at the University of Trento.\\
+I also coach volleyball and [build tools](https://volleyserve.it) I can use with my teams.
 
-Here are some ideas to get you started:
+[FBK profile](https://magazine.fbk.eu/en/spotlight/maurizio-napolitano/) · [LinkedIn](https://www.linkedin.com/in/napolnx/)
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## What I’m working on
+
+<!-- recent-repos:start -->
+[See my recent public contributions on GitHub](https://github.com/napo#contribution-graph).
+<!-- recent-repos:end -->
+
+## GitHub activity
+
+[![GitHub followers](https://img.shields.io/github/followers/napo?style=flat&logo=github&label=Followers)](https://github.com/napo?tab=followers)
+[![Stars on repositories I own](https://img.shields.io/github/stars/napo?affiliations=OWNER&style=flat&logo=github&label=Stars%20received)](https://github.com/napo?tab=repositories)
+
+[View my contributions on GitHub](https://github.com/napo#contribution-graph)
