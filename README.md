@@ -2,11 +2,12 @@
 
 I like finding out what we can do with data and sharing what I learn along the way. That curiosity takes me from OpenStreetMap to the volleyball court.
 
-I lead the [Digital Commons Lab](https://dcl.fbk.eu/) at [Fondazione Bruno Kessler](https://www.fbk.eu) in [Trento, Italy](https://www.openstreetmap.org/#map=13/46.06097/11.12810&layers=V). \\
+I lead the [Digital Commons Lab](https://dcl.fbk.eu/) at [Fondazione Bruno Kessler](https://www.fbk.eu) in [Trento, Italy](https://www.openstreetmap.org/#map=13/46.06097/11.12810&layers=V).<br/>
 I work on open data, civic technology and how public administrations use and govern AI. 
-\\I contribute to [OpenStreetMap](https://www.openstreetmap.org/user/napo), where I’ve been mapping since 2007, and serve on the board of the [OpenStreetMap Foundation](https://osmfoundation.org/).
+<br/>
+I contribute to [OpenStreetMap](https://www.openstreetmap.org/user/napo), where I’ve been mapping since 2007, and serve on the board of the [OpenStreetMap Foundation](https://osmfoundation.org/).
 
-I teach geospatial data science at the University of Trento.\\
+I teach geospatial data science at the University of Trento..<br/>
 I also coach volleyball and [build tools](https://volleyserve.it) I can use with my teams.
 
 [FBK profile](https://magazine.fbk.eu/en/spotlight/maurizio-napolitano/) · [LinkedIn](https://www.linkedin.com/in/napolnx/)
