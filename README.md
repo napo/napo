@@ -16,10 +16,10 @@ I also coach volleyball and [build tools](https://volleyserve.it) I can use with
 
 <!-- recent-repos:start -->
 - [napo/openvolleyscout](https://github.com/napo/openvolleyscout)
+- [napo/geospatial-data-science-2026](https://github.com/napo/geospatial-data-science-2026)
 - [napo/volleymatchup](https://github.com/napo/volleymatchup)
 - [napo/volleyreportxls](https://github.com/napo/volleyreportxls)
 - [napo/qurioso](https://github.com/napo/qurioso)
-- [napo/analisirefertogara](https://github.com/napo/analisirefertogara)
 <!-- recent-repos:end -->
 
 ## GitHub activity
