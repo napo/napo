@@ -15,11 +15,11 @@ I also coach volleyball and [build tools](https://volleyserve.it) I can use with
 ## What I’m working on
 
 <!-- recent-repos:start -->
-- [napo/volleyreportxls](https://github.com/napo/volleyreportxls)
+- [napo/volleymatchup](https://github.com/napo/volleymatchup)
 - [napo/abadia-atlas](https://github.com/napo/abadia-atlas)
+- [napo/veicoliviaggiareintrentino](https://github.com/napo/veicoliviaggiareintrentino)
+- [napo/volleyreportxls](https://github.com/napo/volleyreportxls)
 - [napo/ga300lab](https://github.com/napo/ga300lab)
-- [napo/geospatial-data-science-2026](https://github.com/napo/geospatial-data-science-2026)
-- [napo/openvolleyscout](https://github.com/napo/openvolleyscout)
 <!-- recent-repos:end -->
 
 ## GitHub activity
